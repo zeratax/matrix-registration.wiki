@@ -19,6 +19,7 @@ curl -H "Authorization: SharedSecret verysecuresecret" \
 ```bash
 curl -X PUT \
      -H "Authorization: SharedSecret verysecuresecret" \
+     -H "Content-Type: application/json" \
      -d '{"disable": true}' \
      http://localhost:5000/token/DoubleWizardSki
 ```
