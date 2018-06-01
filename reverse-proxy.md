@@ -1,6 +1,6 @@
 ## nginx
 ### basic
-```
+```nginx
 location /register {
     alias resources/example.html;
 
@@ -12,7 +12,7 @@ location /register {
 
 ### advanced
 If you want to create/disable/list tokens not just locally, but also over the internet you should also proxy pass the /token location.
-```
+```nginx
 location /token {
     proxy_pass http://localhost:5000;
 }
