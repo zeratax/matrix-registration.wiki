@@ -3,7 +3,7 @@
 following actions are only available if you have access to the registration shared_secret
 ### creating a new token
 ```bash
-curl -H "Authorization: shared_secret verysecuresecret" \
+curl -H "Authorization: SharedSecret verysecuresecret" \
      -H "Content-Type: application/json" \
      -D "{'one_time': true, 'ex_date': '24.12.2020'}" \
      http://localhost:5000/token/
@@ -11,22 +11,24 @@ curl -H "Authorization: shared_secret verysecuresecret" \
 
 ### listing all tokens
 ```bash
-curl -H "Authorization: shared_secret verysecuresecret" \
+curl -H "Authorization: SharedSecret verysecuresecret" \
      http://localhost:5000/token/
 ```
 
 ### disabling a token
 ```bash
-curl -X PUT
-     -H "Authorization: shared_secret verysecuresecret" \
-     -d "{'disable': true}"
+curl -X PUT \
+     -H "Authorization: SharedSecret verysecuresecret" \
+     -d "{'disable': true}" \
      http://localhost:5000/token/DoubleWizardSki
 ```
 
 ### getting the status of a token
 ```bash
-curl http://localhost:5000/token/DoubleWizardSki
+curl -H "Authorization: SharedSecret verysecuresecret" \
+     http://localhost:5000/token/DoubleWizardSki
 ```
+
 ## user
 these actions are available to every user
 
