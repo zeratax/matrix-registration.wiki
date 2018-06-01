@@ -22,13 +22,13 @@ curl -X PUT
      -d "{'disable': true}"
      http://localhost:5000/token/DoubleWizardSki
 ```
-## user
-these actions are available to every user
 
 ### getting the status of a token
 ```bash
 curl http://localhost:5000/token/DoubleWizardSki
 ```
+## user
+these actions are available to every user
 
 ## registering an account
 ```bash
