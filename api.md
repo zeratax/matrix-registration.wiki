@@ -2,7 +2,7 @@
 ## administrator
 following actions are only available if you have access to the registration shared_secret
 ### creating a new token
-```bash
+```console
 curl -H "Authorization: SharedSecret verysecuresecret" \
      -H "Content-Type: application/json" \
      -D '{"one_time": true, "ex_date": "24.12.2020"}' \
@@ -10,13 +10,13 @@ curl -H "Authorization: SharedSecret verysecuresecret" \
 ```
 
 ### listing all tokens
-```bash
+```console
 curl -H "Authorization: SharedSecret verysecuresecret" \
      http://localhost:5000/token/
 ```
 
 ### disabling a token
-```bash
+```console
 curl -X PUT \
      -H "Authorization: SharedSecret verysecuresecret" \
      -H "Content-Type: application/json" \
@@ -25,7 +25,7 @@ curl -X PUT \
 ```
 
 ### getting the status of a token
-```bash
+```console
 curl -H "Authorization: SharedSecret verysecuresecret" \
      http://localhost:5000/token/DoubleWizardSki
 ```
@@ -34,7 +34,7 @@ curl -H "Authorization: SharedSecret verysecuresecret" \
 these actions are available to every user
 
 ## registering an account
-```bash
+```console
 curl -X POST \
      -F 'username=test' \
      -F 'password=verysecure' \
