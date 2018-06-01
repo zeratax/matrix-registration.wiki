@@ -4,7 +4,7 @@
 location /register {
     alias resources/example.html;
 
-    limit_except POST {
+    if ($request_method = POST ) {
         proxy_pass http://localhost:5000;
     }
 }
