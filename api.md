@@ -5,7 +5,7 @@ following actions are only available if you have access to the registration shar
 ```bash
 curl -H "Authorization: SharedSecret verysecuresecret" \
      -H "Content-Type: application/json" \
-     -D "{'one_time': true, 'ex_date': '24.12.2020'}" \
+     -D '{"one_time": true, "ex_date": "24.12.2020"}' \
      http://localhost:5000/token/
 ```
 
@@ -19,7 +19,7 @@ curl -H "Authorization: SharedSecret verysecuresecret" \
 ```bash
 curl -X PUT \
      -H "Authorization: SharedSecret verysecuresecret" \
-     -d "{'disable': true}" \
+     -d '{"disable": true}' \
      http://localhost:5000/token/DoubleWizardSki
 ```
 
