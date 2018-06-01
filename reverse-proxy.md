@@ -19,5 +19,5 @@ location /token {
 ```
 To access this URL you need to send a Authorization Header with your shared secret
 ```
-Authorization: shared_secret verysecuresecret
+Authorization: SharedSecret verysecuresecret
 ```
