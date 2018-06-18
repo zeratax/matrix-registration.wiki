@@ -7,7 +7,7 @@ in this example your username is `matrix` and you installed the app from git to 
 just create a file `~/.config/systemd/user/matrix-registration.service` with:
 ```python
 [Unit]
-Description=Matrix Monitor Bot
+Description=Matrix Registration
 
 [Service]
 WorkingDirectory=/home/matrix/matrix-registration/
