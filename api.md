@@ -6,13 +6,13 @@ following actions are only available if you have access to the registration shar
 curl -H "Authorization: SharedSecret verysecuresecret" \
      -H "Content-Type: application/json" \
      -D '{"one_time": true, "ex_date": "24.12.2020"}' \
-     http://localhost:5000/token/
+     http://localhost:5000/token
 ```
 
 ### listing all tokens
 ```bash
 curl -H "Authorization: SharedSecret verysecuresecret" \
-     http://localhost:5000/token/
+     http://localhost:5000/token
 ```
 
 ### disabling a token
