@@ -1,7 +1,7 @@
 ## nginx
 ### basic
 ```nginx
-location /register {
+location ~ ^/(static|register) {
         proxy_pass http://localhost:5000;
 }
 ```
@@ -11,14 +11,8 @@ If you want to use your own registration page, since you for example already hav
 ```nginx
 root /var/www/html;
 
-location / {
-    # rewrite urls from /page.html to /page
-    rewrite ^(/.*)\.html(\?.*)?$ $1$2 permanent;
-    rewrite ^/(.*)/$ /$1 permanent;
-
-    try_files $uri/index.html $uri.html $uri/ $uri =404;
-    error_page 404 /404.html;
-    error_page 500 502 503 504 /500.html;
+location /static {
+    proxy_pass http://localhost:5000;
 }
 
 location /register {
