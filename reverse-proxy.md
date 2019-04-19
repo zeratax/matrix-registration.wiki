@@ -11,18 +11,15 @@ If you want to use your own registration page, since you for example already hav
 ```nginx
 root /var/www/html;
 
-location /static {
-    proxy_pass http://localhost:5000;
-}
-
 location /register {
-    # alias resources/example.html;
+    alias /var/www/html/register.html;
 
     if ($request_method = POST ) {
         proxy_pass http://localhost:5000;
     }
 }
 ```
+See this (resources/example.html)[resources/example.html] for a very basic example for a registration page
 #### optional
 If you want to create/disable/list tokens not just locally, but also over the internet you should also proxy pass the /token location.
 ```nginx
