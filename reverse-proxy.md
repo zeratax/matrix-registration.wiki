@@ -19,7 +19,7 @@ location /register {
     }
 }
 ```
-See this (resources/example.html)[resources/example.html] for a very basic example for a registration page
+See this [resources/example.html](https://github.com/ZerataX/matrix-registration/blob/master/resources/example.html) for a very basic example for a registration page
 #### optional
 If you want to create/disable/list tokens not just locally, but also over the internet you should also proxy pass the /token location.
 ```nginx
