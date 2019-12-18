@@ -32,8 +32,6 @@ To access this URL you need to send a Authorization Header with your shared secr
 Authorization: SharedSecret verysecuresecret
 ```
 ## apache
-###
-## apache
 ### basic
 ```apache
 <LocationMatch "^/(register|static)">
