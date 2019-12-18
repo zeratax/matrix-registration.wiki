@@ -31,3 +31,13 @@ To access this URL you need to send a Authorization Header with your shared secr
 ```
 Authorization: SharedSecret verysecuresecret
 ```
+## apache
+###
+## apache
+### basic
+```apache
+<LocationMatch "^/(register|static)">
+    ProxyPassMatch http://localhost:5000
+    ProxyPassReverse http://localhost:5000
+</LocationMatch>
+```
