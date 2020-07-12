@@ -1,6 +1,8 @@
 # curl
 ## administrator
-following actions are only available if you have access to the registration shared_secret
+following actions are only available if `admin_secret` is set in the config and you have access to this value
+
+to make the admin api accessible via the web refer to [reverse-proxy](https://github.com/ZerataX/matrix-registration/wiki/reverse-proxy#optional)
 ### creating a new token
 ```bash
 curl -H "Authorization: SharedSecret verysecuresecret" \
