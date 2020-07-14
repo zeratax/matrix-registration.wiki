@@ -27,7 +27,7 @@ location /token {
     proxy_pass http://localhost:5000;
 }
 ```
-To access this URL you need to send a Authorization Header with your shared secret
+To access this URL you need to send a Authorization Header with your [admin secret](https://github.com/ZerataX/matrix-registration/blob/master/config.sample.yaml#L4)
 ```
 Authorization: SharedSecret verysecuresecret
 ```
