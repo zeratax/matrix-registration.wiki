@@ -12,7 +12,7 @@ Description=Matrix Registration
 [Service]
 WorkingDirectory=/home/matrix/matrix-registration/
 Type=simple
-ExecStart=/usr/bin/python3.6 -m matrix_registration api
+ExecStart=matrix-registration serve
 Restart=always
 RestartSec=10
 
