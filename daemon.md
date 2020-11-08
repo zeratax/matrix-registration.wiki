@@ -1,23 +1,32 @@
 ## systemd
 
-in this example you have created a user named `matrix` and you have installed matrix-registration to a virtual environment in a folder called `/home/matrix/matrix-registration/env` with your config file in `/home/matrix/matrix-registration/`
+in this example you have created a user named `matrix-registration` and you have installed matrix-registration to a virtual environment in a folder called `/opt/matrix-registration`
 
-```
+```ini
 ###[Unit]
-Description=Matrix Registration
-After=network.target
+
+[Unit]
+Description=Matrix-registration daemon
+After=matrix-synapse.service
+BindsTo=matrix-synapse.service
 
 [Service]
-User=matrix
-WorkingDirectory=/home/matrix/matrix-registration/
-ExecStart=/home/matrix/matrix-registration/env/bin/matrix-registration --config-path /home/matrix/matrix-registration/config.yaml serve
+Type=simple
+User=matrix-registration
+WorkingDirectory=/opt/matrix-registration
+ExecStart=/opt/matrix-registration/bin/python bin/matrix-registration serve
 Restart=always
-RestartSec=10
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=matrix.target
 ```
-(provided by [@hof:yatrix.org](https://matrix.to/#/@hof:yatrix.org))
+(provided by [@olmari:hacklab.fi](https://matrix.to/#/@olmari:hacklab.fi))
+
+Now just enable and start the unit with:
+```bash
+$ systemctl enable matrix-registration
+$ systemctl start matrix-registration
+```
 
 ### Alternative: systemd/user
 
@@ -25,7 +34,7 @@ a very easy way to have the app running in the background and start on reboot is
 in this example your username is `matrix` and you have your `config.yaml` in a folder called `~/matrix-registration/`.
 
 just create a file `~/.config/systemd/user/matrix-registration.service` with:
-```python
+```ini
 [Unit]
 Description=Matrix Registration
 
