@@ -1,0 +1,76 @@
+Suggestions on getting matrix-registration working in a docker container.
+
+## Build the image
+
+Get the version number x.y.z from \_\_init__.py
+
+```
+docker build -t matrix-registration:x.y.z --rm .
+```
+
+When you are ready to start using it, tag it as :latest.
+
+```
+docker tag matrix-registration:x.y.z matrix-registration:latest
+```
+
+## Use the image to manage tokens
+
+Create an empty folder as a base of operations.  And cd into it.
+
+Create an empty directory called "data".  Copy config.sample.yaml into it as config.yaml.  Set the config as needed and prefix the database with /data/.
+
+```
+db: 'sqlite:///{cwd}/data/db.sqlite3'
+```
+
+Also prefix the log file with "/data/".
+
+```
+      filename: /data/m_reg.log
+```
+
+This is needed because the cwd inside the container is /.  The sqlite database gets created but is not persisted over containers by using the volume.
+
+Build an executable run.sh script outside the data folder.
+
+```
+#!/bin/sh
+
+docker run \
+  -it --rm \
+  --user "$(id -u):$(id -g)" \
+  --volume $(pwd)/data:/data  \
+  matrix-registration:latest  \
+  "$@"
+```
+
+Run `./run.sh --help` to get help.
+
+Run `./run.sh status` and notice how db.sqlite3 gets created in the data folder.
+
+Optionally any of these options before the image name for debugging.
+
+```
+  --env FLASK_ENV=development \
+  --env FLASK_DEBUG=1  \
+  --entrypoint sh  \
+```
+
+If using the entrypoint, notice that there's an executable /usr/local/bin/matrix-registration.
+
+## Use the image for registrations
+
+Create an executable serve.sh script.
+
+```
+#!/bin/sh
+
+docker run \
+  -d \
+  --user "$(id -u):$(id -g)" \
+  --port 5000:5000/tcp \
+  --volume $(pwd)/data:/data \
+  matrix-registration:latest \
+  serve
+```
