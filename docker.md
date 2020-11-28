@@ -61,6 +61,8 @@ If using the entrypoint, notice that there's an executable /usr/local/bin/matrix
 
 ## Use the image for registrations
 
+Let's assume your synapse container was already started with --network matrix.  If not see below.
+
 Create an executable serve.sh script.
 
 ```
@@ -69,8 +71,20 @@ Create an executable serve.sh script.
 docker run \
   -d \
   --user "$(id -u):$(id -g)" \
-  --port 5000:5000/tcp \
+  --network matrix \
+  --publish 5000:5000/tcp \
   --volume $(pwd)/data:/data \
   matrix-registration:latest \
   serve
 ```
+
+
+## Using a docker network
+
+```
+docker network create matrix
+```
+
+Optionally start your PostgreSQL database with --name db and --network matrix.
+
+Start synapse with --network matrix and set the host of your database in homeserver.yaml to db (matching the container name).
