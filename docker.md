@@ -63,6 +63,12 @@ If using the entrypoint, notice that there's an executable /usr/local/bin/matrix
 
 Let's assume your synapse container was already started with --network matrix.  If not see below.
 
+In the config file set the server_location like this, where synapse is the name of the synapse container.  You can probably also use https://synapse:8448 here if your synapse server is negotiating TLS.
+
+```
+server_location: 'http://synapse:8008'
+```
+
 Create an executable serve.sh script.
 
 ```
