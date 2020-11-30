@@ -18,7 +18,7 @@ ExecStart=/opt/matrix-registration/bin/python bin/matrix-registration serve
 Restart=always
 
 [Install]
-WantedBy=matrix.target
+WantedBy=multi-user.target
 ```
 (provided by [@olmari:hacklab.fi](https://matrix.to/#/@olmari:hacklab.fi))
 
