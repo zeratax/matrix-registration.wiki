@@ -5,7 +5,7 @@ following actions are only available if `admin_secret` is set in the config and 
 to make the admin api accessible via the web refer to [reverse-proxy](https://github.com/ZerataX/matrix-registration/wiki/reverse-proxy#optional)
 ### creating a new token
 ```bash
-curl -X POST
+curl -X POST \
      -H "Authorization: SharedSecret verysecuresecret" \
      -H "Content-Type: application/json" \
      -d '{"one_time": true, "ex_date": "24.12.2020"}' \
