@@ -2,6 +2,7 @@
 ### basic
 ```nginx
 location ~ ^/(static|register) {
+        proxy_set_header X-Forwarded-For $remote_addr;
         proxy_pass http://localhost:5000;
 }
 ```
@@ -15,6 +16,7 @@ location /register {
     alias /var/www/html/register.html;
 
     if ($request_method = POST ) {
+        proxy_set_header X-Forwarded-For $remote_addr;
         proxy_pass http://localhost:5000;
     }
 }
@@ -24,6 +26,7 @@ See this [resources/example.html](https://github.com/ZerataX/matrix-registration
 If you want to create/disable/list tokens not just locally, but also over the internet you should also proxy pass the /token location.
 ```nginx
 location /token {
+    proxy_set_header X-Forwarded-For $remote_addr;
     proxy_pass http://localhost:5000;
 }
 ```
