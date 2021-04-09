@@ -7,23 +7,6 @@ To get a stable build pull an image from here:
 - https://github.com/ZerataX/matrix-registration/packages/
 - https://hub.docker.com/r/zeratax/matrix-registration/tags
 
-## Build the image
-
-If you want a bleeding edge build you can build an image yourself:
-
-clone the repository:
-
-```
-git clone https://github.com/ZerataX/matrix-registration.git
-cd matrix-registration
-```
-
-Get the version number x.y.z from `__init__.py`
-
-```
-docker build -t zeratax/matrix-registration:x.y.z --rm .
-```
-
 ## Prepare image
 
 When you are ready to start using it, tag it as :latest.
