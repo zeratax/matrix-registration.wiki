@@ -1,4 +1,4 @@
-# Script Examples
+# script examples
 ## administrator
 Some easy to use scripts
 
@@ -8,7 +8,7 @@ to make the admin api accessible via the web refer to [reverse-proxy](https://gi
 ### creating a new token
 Automatically set expiration 7 days or user input from now, then generate message to copy/paste to registrant: 
 
-```
+```bash
 #!/bin/sh
 timeOutput=7
 echo "Expire in \"$timeOutput\" days or enter a new value: "
