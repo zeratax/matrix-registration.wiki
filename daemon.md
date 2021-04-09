@@ -56,7 +56,7 @@ systemctl --user start matrix-registration
 ```
 
 To make sure the systemd file starts right after boot execute this:
-```
+```shell
 # loginctl enable-linger username
 ```
 See https://wiki.archlinux.org/index.php/Systemd/User#Automatic_start-up_of_systemd_user_instances for more information
@@ -69,7 +69,7 @@ Create user: `pw adduser matrixreg -d /nonexistent -s /usr/sbin/nologin -c "matr
 Create working directory & set permissions: `mkdir /var/db/matrixreg && chown -R matrixreg:matrixreg /var/db/matrixreg`
 
 Create config: `cd /usr/local/etc && fetch https://raw.githubusercontent.com/ZerataX/matrix-registration/master/config.sample.yaml && mv config.sample.yaml matrix-registration.yaml && nano matrix-registration.yaml`:
-```
+```yaml
 ...
 server_location: 'http://192.168.1.78:8008'
 server_name: 'example.tld'
@@ -85,7 +85,7 @@ logging:
 ```
 
 Create rc.d startup script `nano /usr/local/etc/rc.d/matrixreg`:
-```
+```bash
 #!/bin/sh
 #
 # PROVIDE: matrixreg
