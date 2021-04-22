@@ -6,9 +6,8 @@ _(originally by [@seth586](https://github.com/seth586) slightly updated by [@Zer
 ### description
 automatically set expiration 7 days or user input from now, then generate message to copy/paste for the registrant
 
-this script is only available if [`admin_api_shared_secret`](https://github.com/ZerataX/matrix-registration/blob/master/config.sample.yaml#L4) is set in the config and you have access to this value
-
-to make the admin api accessible via the web refer to [reverse-proxy](https://github.com/ZerataX/matrix-registration/wiki/reverse-proxy#optional)
+- this script is only available if [`admin_api_shared_secret`](https://github.com/ZerataX/matrix-registration/blob/master/config.sample.yaml#L4) is set in the config and you have access to this value
+- to make the admin api accessible via the web refer to [reverse-proxy](https://github.com/ZerataX/matrix-registration/wiki/reverse-proxy#optional)
 
 ### script
 ```bash
