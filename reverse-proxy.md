@@ -23,7 +23,7 @@ location /register {
 ```
 See this [resources/example.html](https://github.com/ZerataX/matrix-registration/blob/master/resources/example.html) for a very basic example for a registration page
 #### optional
-If you want to [create/disable/list tokens](../api) not just locally, but also over the internet you should also proxy pass the /token location.
+If you want to [create/disable/list tokens](./api) not just locally, but also over the internet you should also proxy pass the /token location.
 ```nginx
 location /api {
     proxy_set_header X-Forwarded-For $remote_addr;
