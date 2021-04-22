@@ -9,13 +9,13 @@ curl -X POST \
      -H "Authorization: SharedSecret APIAdminPassword" \
      -H "Content-Type: application/json" \
      -d '{"max_usage": 1, "expiration_date": "2021.12.04"}' \
-     http://localhost:5000/token
+     http://localhost:5000/api/token
 ```
 
 ### listing all tokens
 ```bash
 curl -H "Authorization: SharedSecret APIAdminPassword" \
-     http://localhost:5000/token
+     http://localhost:5000/api/token
 ```
 
 ### disabling a token
@@ -24,13 +24,13 @@ curl -X PATCH \
      -H "Authorization: SharedSecret APIAdminPassword" \
      -H "Content-Type: application/json" \
      -d '{"active": false}' \
-     http://localhost:5000/token/DoubleWizardSki
+     http://localhost:5000/api/token/DoubleWizardSki
 ```
 
 ### getting the status of a token
 ```bash
 curl -H "Authorization: SharedSecret APIAdminPassword" \
-     http://localhost:5000/token/DoubleWizardSki
+     http://localhost:5000/api/token/DoubleWizardSki
 ```
 
 ## user
