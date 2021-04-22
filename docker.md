@@ -21,21 +21,27 @@ Create an empty folder as a base of operations.  And cd into it.
 
 Create an empty directory called "data".  Copy `config.sample.yaml` into it as `config.yaml`.  Set the config as needed and prefix the database with /data/.
 
-```
+```yaml
 db: 'sqlite:///{cwd}/data/db.sqlite3'
+```
+
+For docker you need to modify the host setting to listen on every interface, port needs to stay 5000
+```yaml
+host: '0.0.0.0'
+port: 5000
 ```
 
 Also prefix the log file with "/data/".
 
-```
-      filename: /data/m_reg.log
+```yaml
+filename: /data/m_reg.log
 ```
 
 This is needed because the cwd inside the container is /.  The sqlite database gets created but is not persisted over containers by using the volume.
 
 Build an executable run.sh script outside the data folder.
 
-```
+```bash
 #!/bin/sh
 
 docker run \
@@ -52,7 +58,7 @@ Run `./run.sh status` and notice how db.sqlite3 gets created in the data folder.
 
 Optionally any of these options before the image name for debugging.
 
-```
+```bash
   --env FLASK_ENV=development \
   --env FLASK_DEBUG=1  \
   --entrypoint sh  \
@@ -66,13 +72,13 @@ Let's assume your synapse container was already started with --network matrix.  
 
 In the config file set the server_location like this, where synapse is the name of the synapse container.  You can probably also use https://synapse:8448 here if your synapse server is negotiating TLS.
 
-```
+```yaml
 server_location: 'http://synapse:8008'
 ```
 
 Create an executable serve.sh script.
 
-```
+```bash
 #!/bin/sh
 
 docker run \
@@ -88,7 +94,7 @@ docker run \
 
 ## Using a docker network
 
-```
+```console
 docker network create matrix
 ```
 
