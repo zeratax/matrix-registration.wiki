@@ -2,7 +2,7 @@
 ## administrator
 Some easy to use scripts
 
-following actions are only available if `admin_secret` is set in the config and you have access to this value
+following actions are only available if [`admin_api_shared_secret`](https://github.com/ZerataX/matrix-registration/blob/master/config.sample.yaml#L4) is set in the config and you have access to this value
 
 to make the admin api accessible via the web refer to [reverse-proxy](https://github.com/ZerataX/matrix-registration/wiki/reverse-proxy#optional)
 ### creating a new token
