@@ -25,7 +25,7 @@ See this [resources/example.html](https://github.com/ZerataX/matrix-registration
 #### optional
 If you want to create/disable/list tokens not just locally, but also over the internet you should also proxy pass the /token location.
 ```nginx
-location /token {
+location /api {
     proxy_set_header X-Forwarded-For $remote_addr;
     proxy_pass http://localhost:5000;
 }
