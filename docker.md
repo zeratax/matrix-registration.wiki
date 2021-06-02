@@ -22,7 +22,7 @@ Create an empty folder as a base of operations.  And cd into it.
 Create an empty directory called "data".  Copy `config.sample.yaml` into it as `config.yaml`.  Set the config as needed and prefix the database with /data/.
 
 ```yaml
-db: 'sqlite:///{cwd}/data/db.sqlite3'
+db: 'sqlite:////data/db.sqlite3'
 ```
 
 For docker you need to modify the host setting to listen on every interface, port needs to stay 5000
