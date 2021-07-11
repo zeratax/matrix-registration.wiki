@@ -4,7 +4,7 @@ Suggestions on getting matrix-registration working in a docker container.
 
 To get a stable build pull an image from here:
 
-- https://github.com/ZerataX/matrix-registration/packages/
+- https://github.com/ZerataX/matrix-registration/packages/539584
 - https://hub.docker.com/r/zeratax/matrix-registration/tags
 
 ## Prepare image
