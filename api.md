@@ -7,7 +7,7 @@ to make the admin api accessible via the web refer to [reverse-proxy](https://gi
 ### creating a new token
 ```bash
 curl -X POST \
-     -H "Authorization: SharedSecret APIAdminPassword" \
+     -H "Authorization: SharedSecret <APIAdminPassword>" \
      -H "Content-Type: application/json" \
      -d '{"max_usage": 1, "expiration_date": "2021-12-04"}' \
      http://localhost:5000/api/token
@@ -38,7 +38,7 @@ or
 
 ### listing all tokens
 ```bash
-curl -H "Authorization: SharedSecret APIAdminPassword" \
+curl -H "Authorization: SharedSecret <APIAdminPassword>" \
      http://localhost:5000/api/token
 ```
 ##### example response:
@@ -50,7 +50,7 @@ curl -H "Authorization: SharedSecret APIAdminPassword" \
 the following values can't be modified: `ips`, `active` and `name`
 ```bash
 curl -X PATCH \
-     -H "Authorization: SharedSecret APIAdminPassword" \
+     -H "Authorization: SharedSecret <APIAdminPassword>" \
      -H "Content-Type: application/json" \
      -d '{"disabled": true}' \
      http://localhost:5000/api/token/DoubleWizardSki
@@ -75,7 +75,7 @@ or
 
 ### getting the status of a token
 ```bash
-curl -H "Authorization: SharedSecret APIAdminPassword" \
+curl -H "Authorization: SharedSecret <APIAdminPassword>" \
      http://localhost:5000/api/token/DoubleWizardSki
 ```
 
@@ -97,7 +97,7 @@ curl -H "Authorization: SharedSecret APIAdminPassword" \
 
 ### getting the current version of matrix-registration
 ```bash
-curl -H "Authorization: SharedSecret APIAdminPassword" \
+curl -H "Authorization: SharedSecret <APIAdminPassword>" \
      http://localhost:5000/api/version
 ```
 
