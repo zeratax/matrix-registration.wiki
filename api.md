@@ -109,7 +109,7 @@ curl -H "Authorization: SharedSecret <APIAdminPassword>" \
 ## user
 these actions are available to every user
 
-## registering an account
+### registering an account
 ```bash
 curl -X POST \
      -F 'username=test' \
