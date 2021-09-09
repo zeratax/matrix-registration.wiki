@@ -30,7 +30,7 @@ $ systemctl start matrix-registration
 
 ### Alternative: systemd/virtual environment
 
-in this example you have created a virtual environment named `matrix-registration` using `venv` and you have installed matrix-registration to a virtual environment in a folder called `/opt/matrix-registration`. in this virtual environment case we are only adding `VIRTUAL_ENV`, `Environment` and `Group` systemd options so process runs as respective `matrix-registration` user/group
+in this example you have created a virtual environment named `matrix-registration` using `venv` and you have installed matrix-registration to a virtual environment in a folder called `/opt/matrix-registration`. in this virtual environment case we are only adding `Environment` and `Group` systemd options so process runs as respective `matrix-registration` user/group
 
 ```ini
 [Unit]
@@ -43,7 +43,6 @@ Type=simple
 User=matrix-registration
 Group=matrix-registration
 WorkingDirectory=/opt/matrix-registration
-VIRTUAL_ENV=/opt/matrix-registration/bin
 Environment=PYTHONPATH=/opt/matrix-registration/bin:$PATH
 ExecStart=/opt/matrix-registration/bin/python bin/matrix-registration --config-path config/config.yaml serve
 Restart=on-failure
