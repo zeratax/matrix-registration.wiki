@@ -28,6 +28,37 @@ $ systemctl enable matrix-registration
 $ systemctl start matrix-registration
 ```
 
+### Alternative: systemd/virtual environment
+
+in this example you have created a virtual environment named `matrix-registration` using `venv` and you have installed matrix-registration to a virtual environment in a folder called `/opt/matrix-registration`. in this virtual environment case we are only adding `VIRTUAL_ENV`, `Environment` and `Group` systemd options so process runs as respective `matrix-registration` user/group
+
+```ini
+[Unit]
+Description=Matrix-registration daemon
+After=matrix-synapse.service
+BindsTo=matrix-synapse.service
+
+[Service]
+Type=simple
+User=matrix-registration
+Group=matrix-registration
+WorkingDirectory=/opt/matrix-registration
+VIRTUAL_ENV=/opt/matrix-registration/bin
+Environment=PYTHONPATH=/opt/matrix-registration/bin:$PATH
+ExecStart=/opt/matrix-registration/bin/python bin/matrix-registration --config-path config/config.yaml serve
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+(provided by [@ak:kode.im](https://matrix.to/#/@ak:kode.im))
+
+Now just enable and start the unit with:
+```bash
+$ systemctl enable matrix-registration
+$ systemctl start matrix-registration
+```
+
 ### Alternative: systemd/user
 
 a very easy way to have the app running in the background and start on reboot is a systemd/user unit.
