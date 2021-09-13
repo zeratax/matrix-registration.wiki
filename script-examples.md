@@ -1,4 +1,3 @@
-# script examples
 scripts to simplify using matrix-registration
 
 ## token creation
