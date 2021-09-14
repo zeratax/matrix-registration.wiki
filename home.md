@@ -7,7 +7,7 @@ The following is a detailed description of the config options including examples
 - **server_location** [[change this!]]<br>
 The address of your synapse server. Since matrix-registration is in almost all cases on the same machine as the synape server this is most likely `http://localhost:8008`
 - **server_name** [[change this!]]<br>
-the domain of your server e.g. @matrixuser:<server_name>
+the domain of your server e.g. `@matrixuser:<server_name>`
 - **registration_shared_secret** [[change this!]]<br>
 copy this from your synapse homeserver.yaml
 - **admin_api_shared_secret** [[change this!]]<br>
@@ -17,7 +17,7 @@ the path where the registartion page should be e.g. `/element` for `https://exam
 - **client_redirect**<br>
 the url where the client should be redirected to after a successful registration, normally the login page of your preferred web-client
 - **client_logo**<br>
-the path to the logo, that should be displayed while registering e.g. /var/www/matrix/mylogo.png
+the path to the logo, that should be displayed while registering e.g. `/var/www/matrix/mylogo.png`
 - **db** *advanced*<br>
 the path to your sqlite database
 - **host**<br>
