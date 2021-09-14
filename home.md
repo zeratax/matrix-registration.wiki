@@ -37,7 +37,7 @@ configuration of the logging module [Read more here](https://docs.python.org/3/l
 the minimum lenght of a coosen password
 - **username**<br>
   * **validation_regex**<br>
-<ins>list</ins>  of regex that have to match for the username to be accepted e.g.
+<ins>list</ins>  of regex that have to match for the username to be accepted [You can test them here](https://regex101.com/)
   * **invalidation_regex**<br>
 <ins>list</ins> of regex that must not match for the username to be accepted
 ```yaml   
