@@ -42,7 +42,7 @@ the minimum lenght of a coosen password
 <ins>list</ins> of regex that must not match for the username to be accepted
 ```yaml   
     validation_regex:
-    - ^[a-zA-Z]\.[a-zA-Z]$    #usernames must follow the format @xxxx.xxxxx:<server_name>
+    - ^[a-zA-Z]+\.[a-zA-Z]+$  #usernames must follow the format @xxxx.xxxxx:<server_name>
     - ^dep                    #AND usernames must start with the phrase dep
     - [1357]                  #AND usernames must contain at least on from 1,3,5 or 7
   
