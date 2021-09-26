@@ -34,7 +34,7 @@ whather to log the ip of users that used the token into the token database
 configuration of the logging module [Read more here](https://docs.python.org/3/library/logging.config.html)
 - **password**<br>
   * <ins>min_length</ins><br>
-the minimum lenght of a coosen password
+the minimum length of a chosen password
 - **username**<br>
   * **validation_regex**<br>
 <ins>list</ins>  of regex that have to match for the username to be accepted [You can test them here](https://regex101.com/)
