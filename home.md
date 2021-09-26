@@ -13,7 +13,7 @@ copy this from your synapse homeserver.yaml
 - **admin_api_shared_secret** [[change this!]]<br>
 the password that is needed to generate tokens with the api
 - **base_url**<br>
-the path where the registartion page should be e.g. `/element` for `https://example.tld/element/register`
+the path where the registration page should be e.g. `/element` for `https://example.tld/element/register`
 - **client_redirect**<br>
 the url where the client should be redirected to after a successful registration, normally the login page of your preferred web-client
 - **client_logo**<br>
