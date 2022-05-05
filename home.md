@@ -25,7 +25,7 @@ where the matrix-registration server should host on (normaly this is `localhost`
 - **port**<br>
 which port the server should bind to (normaly this is `5000`)
 - **rate_limit**<br>
-a list of ratelimits. [Read more here](https://flask-limiter.readthedocs.io/en/master/#rate-limit-string-notation)
+a list of ratelimits. [Read more here](https://flask-limiter.readthedocs.io/en/stable/strategies.html#rate-limiting-strategies)
 - **allow_cors** *advanced*<br>
 wheather to set the CORS header
 - **ip_logging**<br>
